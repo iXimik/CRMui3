@@ -10,7 +10,12 @@ void CRMui3::wifiEvent() {
     //Serial.println("[WiFi] Event: " + String(event) + ",  Reason: " + String(r));
 
     // Core 1.0.6    v3.3.5-1-g85c43024c
+    // Arduino-ESP32 1.x and 2.x/3.x use different WiFiEventInfo_t members.
+#if defined(ESP_ARDUINO_VERSION_MAJOR) && ESP_ARDUINO_VERSION_MAJOR >= 2
+    const int r = info.wifi_sta_disconnected.reason;
+#else
     const int r = info.disconnected.reason;
+#endif
 
     // Core 2.0.0+   v4.4-dev-2313-gc69f0ec32
     //const int r = info.wifi_sta_disconnected.reason;

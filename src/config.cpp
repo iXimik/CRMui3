@@ -114,6 +114,6 @@ void CRMui3::var(const String &name, uint32_t value, bool save) {
 }
 
 void CRMui3::var(const String &name, char value, bool save) {
-  cfg[name] = value;
+  cfg[name] = static_cast<int>(value);
   var_auto_save(save);
 }
