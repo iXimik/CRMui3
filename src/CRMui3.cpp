@@ -272,7 +272,7 @@ void CRMui3::http() {
     request->send(200);
     uint8_t headers = request->params();
     for (uint8_t i = 0; i < headers; i++) {
-      AsyncWebParameter* p = request->getParam(i);
+      const AsyncWebParameter* p = request->getParam(i);
       String pname(p->name());
       if (pname.indexOf("BT_") != -1) {
         if (!_bufBtnui) _bufBtnui = new String;
@@ -323,7 +323,7 @@ void CRMui3::http() {
       String s = String();
       s += (F("{"));
       for (uint8_t i = 0; i < request->params(); i++) {
-        AsyncWebParameter* p = request->getParam(i);
+        const AsyncWebParameter* p = request->getParam(i);
         if (i) s += F(",");
         s += F("\"");
         s += p->name();
@@ -689,6 +689,7 @@ bool CRMui3::apiResponse(const String & p, const String & v) {
   b += v;
   b += F("\"");
   *_bufApiResponse = b;
+  return true;
 }
 
 
